@@ -12,19 +12,25 @@ import { SwUpdate } from '@angular/service-worker';
 })
 export class AppComponent implements OnInit {
   posts: any[] = [];
+  deferredPrompt: any; // PWA install prompt
 
   constructor(private http: HttpClient, private swUpdate: SwUpdate) {
     // Listen for SW updates
     if (swUpdate.isEnabled) {
       swUpdate.versionUpdates.subscribe(event => {
         if (event.type === 'VERSION_READY') {
-          // Prompt user to reload
           if (confirm('New version available. Load new version?')) {
             window.location.reload();
           }
         }
       });
     }
+
+    // Listen for PWA install prompt
+    window.addEventListener('beforeinstallprompt', (e: any) => {
+      e.preventDefault(); // Prevent automatic prompt
+      this.deferredPrompt = e; // Store event to trigger later
+    });
   }
 
   ngOnInit(): void {
@@ -37,5 +43,18 @@ export class AppComponent implements OnInit {
         next: res => this.posts = res,
         error: err => console.error('API error:', err)
       });
+  }
+
+  installApp() {
+    if (!this.deferredPrompt) return;
+    this.deferredPrompt.prompt();
+    this.deferredPrompt.userChoice.then((choiceResult: any) => {
+      if (choiceResult.outcome === 'accepted') {
+        console.log('User accepted the install prompt');
+      } else {
+        console.log('User dismissed the install prompt');
+      }
+      this.deferredPrompt = null; // Hide button after choice
+    });
   }
 }

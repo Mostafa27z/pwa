@@ -10,3 +10,8 @@
     <p>{{ post.body }}</p>
   </div>
 </div>
+
+<!-- Install Button -->
+<button *ngIf="deferredPrompt" (click)="installApp()" class="install-btn">
+  &#x2b; Install App
+</button>
