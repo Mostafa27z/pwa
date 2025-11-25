@@ -55,6 +55,59 @@ h1 {
   transform: translateY(0);
 }
 
+/* Install Button - Fixed Position */
+.install-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
+  transition: all 0.3s ease;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.install-btn:hover {
+  background: #059669;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(16, 185, 129, 0.5);
+}
+
+.install-btn:active {
+  transform: translateY(-1px);
+}
+
+/* Alternative: Install Button as Banner (uncomment to use) */
+/*
+.install-btn {
+  position: sticky;
+  top: 20px;
+  margin: 0 auto 20px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 600;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  transition: all 0.3s ease;
+  z-index: 100;
+  display: block;
+  max-width: 200px;
+}
+*/
+
 /* Posts Container */
 .posts-container {
   display: grid;
@@ -62,7 +115,7 @@ h1 {
   gap: 24px;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 20px 80px 20px; /* Extra bottom padding for install button */
 }
 
 /* Post Cards */
@@ -115,11 +168,18 @@ h1 {
   
   .posts-container {
     grid-template-columns: 1fr;
-    padding: 0 10px;
+    padding: 0 10px 80px 10px;
   }
   
   .post-card {
     padding: 20px;
+  }
+
+  .install-btn {
+    bottom: 20px;
+    right: 20px;
+    padding: 12px 24px;
+    font-size: 0.9rem;
   }
 }
 
