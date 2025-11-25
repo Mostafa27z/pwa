@@ -1,0 +1,17 @@
+{
+  "name": "PWA Test App",
+  "short_name": "PWA App",
+  "description": "A sample Angular PWA demo",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1976d2",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "favicon.ico",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

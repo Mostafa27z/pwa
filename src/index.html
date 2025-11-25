@@ -1,13 +1,45 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-beasties-container>
 <head>
   <meta charset="utf-8">
-  <title>Pwa</title>
+  <title>PWA Test App</title>
   <base href="/">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
+
+  <!-- Responsive viewport -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/icons/icon-192x192.png">
+
+  <!-- PWA Manifest -->
+  <link rel="manifest" href="manifest.webmanifest">
+
+  <!-- Theme color for Android -->
+  <meta name="theme-color" content="#1976d2">
+
+  <!-- iOS PWA support -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PWA Test App">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192x192.png">
+
+  <!-- Optional: iOS splash screens (can generate via PWABuilder or RealFaviconGenerator) -->
+  <!-- Example for iPhone X/XS -->
+  <link rel="apple-touch-startup-image" href="assets/splash/launch-1125x2436.png"
+        media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3)">
+  
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles-5INURTSO.css">
 </head>
 <body>
   <app-root></app-root>
+
+  <noscript>Please enable JavaScript to continue using this application.</noscript>
+
+  <!-- Polyfills -->
+  <script src="polyfills-B6TNHZQ6.js" type="module"></script>
+
+  <!-- Main bundle -->
+  <script src="main-HF6TPQ4P.js" type="module"></script>
 </body>
 </html>
